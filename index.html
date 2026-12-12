@@ -115,8 +115,8 @@ async function saveOwnerSettings(){try{let phone=$("ownerNotifyPhone").value.tri
 function sendCenterMessage(appt,client){
  const date=appt.appointment_date?new Date(appt.appointment_date+"T12:00:00").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"America/Phoenix"}):"";
  let time=String(appt.appointment_time||"").slice(0,5);
- if(/^\\d{2}:\\d{2}$/.test(time)){const [h,m]=time.split(":").map(Number);time=new Date(2000,0,1,h,m).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}
- return "Hi "+(client.name||"there")+"! This is a friendly reminder of your "+(appt.service||"appointment")+" at ODÁRA Beauty Essentials on "+date+" at "+time+". We look forward to seeing you!\\n\\n📍 629 S 4th St, Avondale, AZ";
+ if(/^\d{2}:\d{2}$/.test(time)){const [h,m]=time.split(":").map(Number);time=new Date(2000,0,1,h,m).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}
+ return "Hi "+(client.name||"there")+"! This is a friendly reminder of your "+(appt.service||"appointment")+" at ODÁRA Beauty Essentials on "+date+" at "+time+". We look forward to seeing you!\n\n📍 629 S 4th St, Avondale, AZ";
 }
 function sendCenterPhone(phone){
  const raw=String(phone||"").trim(),digits=raw.replace(/[^0-9]/g,"");
