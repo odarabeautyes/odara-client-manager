@@ -165,7 +165,7 @@ async function prepareManualSms(id){
   if(!phone)return toast("Revisa el teléfono de la clienta; debe incluir un número válido.");
   const body=manualSmsBody(job);
   await api("/odara_message_queue?id=eq."+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify({status:"processing",error:"Preparado para envío manual desde iPhone"})});
-  window.location.href="sms:"+encodeURIComponent(phone)+"&body="+encodeURIComponent(body);
+  window.location.href="sms:"+phone.replace(/[^0-9]/g,"")+"&body="+encodeURIComponent(body);
   setTimeout(()=>load().catch(()=>{}),1200);
  }catch(e){toast("No se pudo preparar el SMS: "+e.message)}
 }
