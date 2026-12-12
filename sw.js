@@ -1,4 +1,4 @@
-const CACHE='odara-v7';
+const CACHE='odara-v8';
 const ASSETS=['./','./index.html','./manifest.json','./odara-icon.svg'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
