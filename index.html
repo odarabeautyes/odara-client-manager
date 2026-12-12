@@ -147,7 +147,7 @@ function manualSmsBody(job){
  const vars={name:client.name||"there",service:appt.service||"your service",date,time:time||"your scheduled time"};
  const template=D.mt.find(x=>x.event_key==="booking_confirmation");
  const fallback="Hi {{name}}! Your appointment at ODÁRA Beauty Essentials is confirmed. Service: {{service}}. Date: {{date}}. Time: {{time}}. Deposit received: $20. Location: 629 S 4th St, Avondale, AZ. We look forward to seeing you! Reply STOP to opt out of SMS.";
- return (template?.body||fallback).replace(/{{\s*(name|service|date|time)\s*}}/g,(_m,k)=>vars[k]||"");
+ const rendered=(template?.body||fallback).replace(/{{\s*(name|service|date|time)\s*}}/g,(_m,k)=>vars[k]||"");return /reply\s+stop/i.test(rendered)?rendered:rendered+" Reply STOP to opt out of SMS.";
 }
 function manualSmsPhone(phone){
  const raw=String(phone||"").trim(),digits=raw.replace(/[^0-9]/g,"");
@@ -298,6 +298,7 @@ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showView(b.dataset.v)
 $("sv")?.addEventListener("change",()=>{});
 $("restoreFile").onchange=e=>{let f=e.target.files[0];if(f){let r=new FileReader();r.onload=()=>toast("Respaldo leído. La restauración automática está desactivada para proteger los datos en la nube.");r.readAsText(f)}};
 window.addEventListener("unhandledrejection",e=>{let m=e.reason?.message||String(e.reason||"Error");if(!$("app").classList.contains("hidden"))toast(m)});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&TOKEN&&!$("app").classList.contains("hidden"))load().catch(e=>toast(e.message))});
 (async()=>{if(TOKEN){try{if(REFRESH)await refreshSession();await showApp()}catch(e){clearSession()}}})();
 
 const DEFAULT_SERVICES=[
