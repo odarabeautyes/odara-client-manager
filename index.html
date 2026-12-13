@@ -115,12 +115,12 @@ async function saveOwnerSettings(){try{let phone=$("ownerNotifyPhone").value.tri
 function sendCenterMessage(appt,client,type="reminder"){
  const date=appt.appointment_date?new Date(appt.appointment_date+"T12:00:00").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"America/Phoenix"}):"";
  let time=String(appt.appointment_time||"").slice(0,5);
- if(/^\\d{2}:\\d{2}$/.test(time)){const [h,m]=time.split(":").map(Number);time=new Date(2000,0,1,h,m).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}
+ if(/^\d{2}:\d{2}$/.test(time)){const [h,m]=time.split(":").map(Number);time=new Date(2000,0,1,h,m).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}
  const vars={name:client.name||"there",service:appt.service||"appointment",date,time};
  const key=type==="confirmation"?"booking_confirmation":"appointment_reminder";
  const template=D.mt.find(x=>x.event_key===key);
  const fallback=type==="confirmation"?"Hi {{name}}! Your appointment at ODÁRA Beauty Essentials is confirmed. Service: {{service}}. Date: {{date}}. Time: {{time}}. Your $20 deposit has been received. Location: 629 S 4th St, Avondale, AZ. We look forward to seeing you! Reply STOP to opt out of SMS.":"Hi {{name}}! This is a friendly reminder of your {{service}} at ODÁRA Beauty Essentials on {{date}} at {{time}}. We look forward to seeing you!\\n\\n📍 629 S 4th St, Avondale, AZ";
- return (template?.body||fallback).replace(/{{\\s*(name|service|date|time)\\s*}}/g,(_m,k)=>vars[k]||"");
+ return (template?.body||fallback).replace(/{{\s*(name|service|date|time)\s*}}/g,(_m,k)=>vars[k]||"");
 }
 function sendCenterPhone(phone){
  const raw=String(phone||"").trim(),digits=raw.replace(/[^0-9]/g,"");
