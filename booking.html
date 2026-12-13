@@ -75,20 +75,20 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <select id="time" required disabled><option value="">Please select a date first</option></select>
 <p class="note"><a href="privacy.html" target="_blank">Privacy Policy</a> · <a href="terms.html" target="_blank">Messaging Terms</a></p>
 <p>Booking deposit: <strong>$20 USD</strong></p>
-<button id="submit" type="submit">REQUEST APPOINTMENT</button>
+<button id="submit" type="submit">SUBMIT BOOKING REQUEST</button>
 <div id="msg" role="status"></div>
 </form>
 <div id="payment" class="payment">
 <h3>Request received! ✨</h3>
 <p>Your time slot is being held as <strong>pending deposit</strong>. To complete your request, send the $20 USD deposit using one of these options:</p>
-<p><strong>Zelle — Phone Number:</strong> 480-865-8569<br><strong>Zelle — Email:</strong> Odalis_duarte@hotmail.com</p>
-<p><strong>Cash App:</strong> $OdalisDuarte</p>
+<p><strong>Zelle — Phone Number:</strong> <span id="zellePhone"></span><br><strong>Zelle — Email:</strong> <span id="zelleEmail"></span></p>
+<p><strong>Cash App:</strong> <span id="cashApp"></span></p>
+<p class="note">Appointment reference: <strong id="appointmentRef"></strong></p>
 <p class="note">Please send your payment confirmation to ODÁRA. Your appointment will be confirmed once we verify your deposit. If you do not send the deposit, please contact ODÁRA to release the time slot.</p>
 </div>
 </div>
 <script>
 const endpoint="https://dterplmhtscjoeslweav.supabase.co/functions/v1/create-manual-booking";
-  const checkoutEndpoint="https://dterplmhtscjoeslweav.supabase.co/functions/v1/create-booking-checkout";
 const $=id=>document.getElementById(id);
 const date=$("date"),time=$("time"),msg=$("msg"),button=$("submit");
 function localDate(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
@@ -110,22 +110,12 @@ async function loadTimes(){
 date.addEventListener("change",loadTimes);
 $("booking").addEventListener("submit", async e => {
   e.preventDefault();
-
   button.disabled = true;
-  button.textContent = "REDIRECTING TO PAYMENT...";
-  msg.textContent = "Preparing secure payment...";
+  button.textContent = "SUBMITTING REQUEST...";
+  msg.textContent = "Submitting your appointment request...";
 
   try {
-    const selectedService = $("service");
-    const priceMatch = selectedService.selectedOptions[0].textContent.match(/\$([\d.]+)/);
-
-    if (!priceMatch) {
-      throw new Error("Could not identify the service price.");
-    }
-
-    const servicePrice = Number(priceMatch[1]);
-
-    const response = await fetch(checkoutEndpoint, {
+    const response = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -135,23 +125,22 @@ $("booking").addEventListener("submit", async e => {
         sms_consent: $("smsConsent").checked,
         whatsapp_consent: $("waConsent").checked,
         marketing_consent: $("marketingConsent").checked,
-        service: selectedService.value,
+        service: $("service").value,
         date: date.value,
-        time: time.value,
-        service_price: servicePrice,
-        success_url: window.location.href.split("?")[0] + "?payment=success",
-        cancel_url: window.location.href.split("?")[0] + "?payment=cancelled"
+        time: time.value
       })
     });
-
     const result = await response.json();
+    if (!response.ok || !result.success) throw new Error(result.error || "Unable to submit your request.");
 
-    if (!response.ok || !result.checkout_url) {
-      throw new Error(result.error || "Unable to create payment.");
-    }
-
-    window.location.href = result.checkout_url;
-
+    $("zellePhone").textContent = result.payment?.zelle_phone || "Use the Zelle details provided by ODÁRA.";
+    $("zelleEmail").textContent = result.payment?.zelle_email || "";
+    $("cashApp").textContent = result.payment?.cash_app || "Ask ODÁRA for its Cash App details.";
+    $("appointmentRef").textContent = result.appointment_id || "";
+    $("booking").style.display = "none";
+    $("payment").style.display = "block";
+    msg.textContent = "";
+    window.scrollTo({top:0,behavior:"smooth"});
   } catch (error) {
     msg.textContent = error.message;
     button.disabled = false;
