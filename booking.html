@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book an Appointment | ODÁRA Beauty Essentials</title>
 <style>
+.zelle-qr{text-align:center;padding:14px;background:#fff;border:1px solid #e8dfd8;border-radius:12px}.zelle-qr img{display:block;width:210px;max-width:100%;height:auto;margin:0 auto 12px}.zelle-button{display:block;background:#6d1ed4;color:#fff;text-decoration:none;border-radius:9px;padding:13px;font-weight:700;letter-spacing:.5px}.zelle-qr .note{margin:10px 0 0;text-align:center}
+
 *{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f7f3ef;color:#443a35;padding:20px;margin:0}
 .card{max-width:480px;margin:30px auto;background:white;padding:28px;border-radius:18px;box-shadow:0 8px 30px #5a403015}
 h1{text-align:center;letter-spacing:4px;margin-bottom:6px}p{text-align:center;color:#8c786d;line-height:1.5}
@@ -81,6 +83,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <div id="payment" class="payment">
 <h3>Request received! ✨</h3>
 <p>Your time slot is being held as <strong>pending deposit</strong>. To complete your request, send the $20 USD deposit using one of these options:</p>
+<p><strong>Zelle QR code:</strong></p>
+<div class="zelle-qr"><a id="zelleLink" href="https://enroll.zellepay.com/qr-codes?data=eyJuYW1lIjoiT0RBTElTIiwiYWN0aW9uIjoicGF5bWVudCIsInRva2VuIjoib2RhbGlzX2R1YXJ0ZUBob3RtYWlsLmNvbSJ9" target="_blank" rel="noopener"><img alt="ODÁRA Zelle payment QR code" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcgAAAHIAQAAAADi2kdHAAAD70lEQVR4nO2c4Y7UMAyEZ9C+/ysPP+yxUySOA25pQ1wktNfmUxtZie2xWwp/eHz7U3DIIYcccsghtydfAMD4LVAUCIgQQPmir6hG7jbPU8gXgLBPWFVgWDOtSoUhlbbskXvN8xQy7AkCAhiWYp4gasFSgtgjb3raIX+XlNJyCrsxf5NlyC+/55DvImMtIlwnaz1SiqvvuOeQX0nmfmtTieE/w2MChCiGQ+XVqHvN8xQyNtj8+Yl/De01z1PIF7CsuQpiw3QOkRSbLi5b7l7zPIVkBT3ORYTOM9Ojylkoetxm8zyFpPp/pKsMf5mpCR3nos/orqcd8nOkSGcksiCEjIeUi5W02UdPeC7ZJsoV2UJf78NetWHgHLvXPE8jZeVHzByUsSDtTh0WKfOWTed5CklQtM0AkIJSI5KTGkW4y/GfTycjqgVBiRR1UYoQwgIJ0R52z3n+96TzFbXdLNpWzYwV09b1m552yM+R4SFjK2XYTpToiIjeaVkb8pbzPIakAGXVOoV4Z6JxUhX0Kq9vOc8zyND3cvHFhpohbdhRJFtZuPtph/zgyPpKFa5LotUiEclOFJ2bbjbPU8gKg7rLJM8SIcJbvy2Nd/LPx5ORmAiE1Kmod1ylaRW+VXc/7ZAfHNFgslQ2Qz7oylhoCcsYTf3zuaTrK1yrYRUIIZXbHLtqu5vN8yxSbumLdCQ31rBrRLqkLU7e/bRD/oJk9x5UmdPibUZCKsH+9qcd8oOj49s4lOoelzEl+3XH9V/dc8j3kUuJOkVbtwqlu+yOE12hveZ5Cln9Jm4ywaWEjUpNua7csefDSUc+JKruKdex7T3tUTV6/GPJ0vvqjRUgNb7cYLMSWooRxn8+nhQQjV/KjpMqkGULitvEcuC9Tzvkz490katomxtt6vF+H+nH1s3N5nkW6WIZnYRKAkmG/JcbbUVHU/98OEm6mB3rkLW5hlKfHX+xFd/+tEP+msxmaVUk5MXKymWy2DL67ZPJUgnsMSsZRQvx9UKLlt6xveZ5FOmVR5AsZ1lCfHlVVDPRnU875AdHv4+0FMuqR5NaAuBLrLvbPE8h63sYsrPMPwmRpR6oz01/wpPJkmgXz8iW5m3ICojaq+41z1PIpWqybLlhvsu2Wx0Lsz6fTF6+D+aPDfmiCyoW4hHNuFNfeTqpaPqKIpnTFhtRbWC/bvYV9xzyHeTl+2DlTbsSGmedfS4vnG02z1PI1+Uvseqe3aUQCzLD2xq12TxPIV8//E132jIF2yUzLVvPfvtY8vJ9sCXR7LPMkqhN6VaiveZ5Chn2TPv1d1Kr+pk7MNbMhn95zyHfR17yz390zyGHHHLIIYfcnfwOxwFAbNwVBl4AAAAASUVORK5CYII="></a><a class="zelle-button" href="https://enroll.zellepay.com/qr-codes?data=eyJuYW1lIjoiT0RBTElTIiwiYWN0aW9uIjoicGF5bWVudCIsInRva2VuIjoib2RhbGlzX2R1YXJ0ZUBob3RtYWlsLmNvbSJ9" target="_blank" rel="noopener">OPEN ZELLE</a><p class="note">Scan the QR code or tap Open Zelle. Enter the $20 deposit and review the recipient before sending.</p></div>
 <p><strong>Zelle — Phone Number:</strong> <span id="zellePhone"></span><br><strong>Zelle — Email:</strong> <span id="zelleEmail"></span></p>
 <p><strong>Cash App:</strong> <span id="cashApp"></span></p>
 <p class="note">Appointment reference: <strong id="appointmentRef"></strong></p>
