@@ -137,7 +137,8 @@ function renderSendCenter(){
  const items=D.a.filter(a=>{
   const active=![ "Cancelada","Cancelled","Cancelado","Completada","Eliminada" ].some(v=>(a.status||"").startsWith(v));
   const confirmed=["Confirmada","Confirmed"].includes(a.status);
-  const pendingDeposit=["Pendiente de depósito","Pending Deposit"].includes(a.status);\n  return a.appointment_date===date&&active&&(type==="confirmation"?confirmed:type==="deposit_pending"?pendingDeposit:true);
+  const pendingDeposit=["Pendiente de depósito","Pending Deposit"].includes(a.status);
+  return a.appointment_date===date&&active&&(type==="confirmation"?confirmed:type==="deposit_pending"?pendingDeposit:true);
  });
  root.innerHTML=items.length?items.map(a=>{
   const c=D.c.find(x=>x.id===a.client_id)||{},phone=sendCenterPhone(c.phone),msg=sendCenterMessage(a,c,type);
